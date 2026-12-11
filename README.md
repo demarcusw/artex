@@ -152,6 +152,17 @@ ssh -L 8787:127.0.0.1:8787 user@host
 
 If placing a reverse proxy in front, forward both `/` and `/api/` to `:8787` behind TLS and authentication. SSE event streams use same-origin URLs in production, so no second port needs to be exposed.
 
+### Linking With a Local URL Analyzer Stack
+
+`docker-compose.link.yml` attaches the `artex` container (not PostgreSQL) to `artex-analyzer-link`, an external `--internal` bridge network shared with a local [URL Analyzer](https://github.com/demarcusw/analyzer) stack that uses its `compose.link.yml`. ARTEX reaches the analyzer at `http://analyzer-web/` (its nginx), and the analyzer's `flask-app` reaches ARTEX at `http://artex:8787`. Start both stacks with:
+
+```bash
+./start-linked.sh                                   # analyzer checked out in ../analyzer
+ANALYZER_DIR=/path/to/analyzer ./start-linked.sh
+```
+
+The script creates the network if it is missing, starts both stacks in parallel and waits until they are healthy. Running `make up` or the plain compose command afterwards detaches ARTEX from the link again. The recording proxy (`8788`) stays unpublished on the host but is reachable from the analyzer containers on the link network.
+
 ### Build Without Docker
 
 ```bash

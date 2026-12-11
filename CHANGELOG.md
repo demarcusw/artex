@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Added
+
+- **Opt-in network link to a local URL Analyzer stack (`docker-compose.link.yml`, `start-linked.sh`)**: attaches `artex` (not PostgreSQL) to the external, internal-only `artex-analyzer-link` network shared with the analyzer's nginx and flask-app. `start-linked.sh` creates the network and starts both stacks in parallel. The default compose file is unchanged.
+
 ## [v0.3.32-failsafe.3] - 2026-12-09
 
 ### Security

@@ -1,0 +1,17 @@
+# Opt-in override: attach artex to the network it shares with the URL
+# Analyzer stack (analyzer/compose.link.yml). start-linked.sh creates the
+# network and starts both stacks; by hand:
+#   docker network create --internal artex-analyzer-link
+#   docker compose --env-file .env.safe -f docker-compose.safe.yml -f docker-compose.link.yml up -d --build
+# Only artex joins; postgres stays on the default network, since both stacks
+# have a service named postgres.
+services:
+  artex:
+    networks:
+      default: {}            # must stay listed, or artex loses its postgres
+      artex-analyzer-link:
+        aliases: [artex]
+
+networks:
+  artex-analyzer-link:
+    external: true
