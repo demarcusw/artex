@@ -1,0 +1,18 @@
+# Opt-in override: attach artex to `labnet`, the bridge network created by
+# the Offensive-Pentesting-Lab stack (docker-compose.yml at that repo's
+# root), so artex can scan every lab container by service name
+# (web-1, ftp-1, smb-1, ...) at its native container port.
+# By hand:
+#   cd Offensive-Pentesting-Lab && docker compose up -d   # creates labnet
+#   docker compose --env-file .env.safe -f docker-compose.safe.yml -f docker-compose.lab.yml up -d --build
+# Only artex joins; postgres stays on the default network.
+services:
+  artex:
+    networks:
+      default: {}            # must stay listed, or artex loses its postgres
+      labnet:
+        aliases: [artex]
+
+networks:
+  labnet:
+    external: true
