@@ -19,6 +19,7 @@ Use this file as a concise entry point for AI agents and LLMs working with this 
 - [Out-of-Band Callbacks (OAST)](docs/oast.md): Opt-in loopback HTTP callback listener (`ARTEX_OAST=1`), `oast_token` and `oast_poll`.
 - [Vulnerability Traffic Evidence](docs/vulnerability-traffic-evidence.md): Recording proxy evidence binding and export flow.
 - [HTTP User-Agent Policy](HTTP_USER_AGENT.md): Outbound User-Agent pool and `ARTEX_HTTP_USER_AGENT` override.
+- [Nmap Scanning Skill](skills/nmap-scan/SKILL.md): Mandatory Nmap workflow for agents — scan types, timing/evasion, NSE usage, and the standard browser User-Agent requirement.
 
 ## Codebase Map
 
@@ -33,7 +34,7 @@ Use this file as a concise entry point for AI agents and LLMs working with this 
 - `internal/englishguard/`: CI test enforcing English-only shipped source (`ci/english_allowlist.txt`).
 - `internal/toolguard/`: Per-command memory, timeout, and PID limits for Bash and script tools.
 - `web/`: Next.js 16 / React 19 static-exported console embedded into the Go binary via `-tags embedui`.
-- `skills/`: Agent skills (`api-recon`, `nuclei-scan`, `playwright-cli`, `scopesentry`, `ssrf-hunter`).
+- `skills/`: Agent skills (`api-recon`, `nmap-scan`, `nuclei-scan`, `playwright-cli`, `scopesentry`, `ssrf-hunter`).
 - `Dockerfile.safe`, `docker-compose.safe.yml`, `Makefile`: Source-built, digest-pinned container distribution and `make verify` checks.
 
 ## Non-Negotiable Repository Invariants
